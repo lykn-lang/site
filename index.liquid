@@ -18,7 +18,7 @@ description: "S-expression syntax compiling to clean, readable JavaScript. No ru
     <div class="code-pair">
       <div>
         <p class="code-label">lykn</p>
-        <pre><code><span class="sc">;; Type-checked at dev time, zero-cost in production</span>
+        <pre><code><span class="sc">;; Runtime checks by default. Remove with --strip-assertions</span>
 (<span class="sk">func</span> <span class="sf">greet</span>
   <span class="st">:args</span> (<span class="st">:string</span> <span class="sf">name</span>)
   <span class="st">:returns</span> <span class="st">:string</span>
@@ -27,8 +27,8 @@ description: "S-expression syntax compiling to clean, readable JavaScript. No ru
 (<span class="sf">console:log</span> (<span class="sf">greet</span> <span class="ss">"world"</span>))</code></pre>
       </div>
       <div>
-        <p class="code-label">compiled javascript</p>
-        <pre><code><span class="sc">// Runtime checks in dev, stripped in production</span>
+        <p class="code-label">JavaScript illustration (checks abbreviated)</p>
+        <pre><code><span class="sc">// Runtime checks are removed with --strip-assertions</span>
 <span class="sk">function</span> <span class="sf">greet</span>(name) {
   <span class="sk">if</span> (<span class="sk">typeof</span> name !== <span class="ss">"string"</span>)
     <span class="sk">throw new</span> <span class="sf">TypeError</span>(<span class="sc">/* ... */</span>);
@@ -41,7 +41,7 @@ description: "S-expression syntax compiling to clean, readable JavaScript. No ru
     </div>
 
     <div class="install-cmd">
-      <span class="prompt">$</span> cargo install lykn-cli
+      <a href="/tuck-in/">Install the 0.6.x toolchain in Quick Start</a>
     </div>
   </div>
 </section>
@@ -57,11 +57,12 @@ description: "S-expression syntax compiling to clean, readable JavaScript. No ru
         <span class="door-icon" style="--door-icon: var(--door-icon-learn);"></span>
         Learn
       </p>
-      <p class="door-desc">Walk through the language in 15 interactive examples. Every one compiles live in your browser.</p>
-      <pre><code><span class="sc">;; Pattern matching with exhaustiveness</span>
+      <p class="door-desc">Walk through ten static examples of Lykn syntax and concepts.</p>
+      <pre><code><span class="sc">;; Tagged data and pattern matching</span>
 (<span class="sk">type</span> <span class="sf">Shape</span>
   (<span class="sf">Circle</span> <span class="st">:number</span> radius)
-  (<span class="sf">Rect</span>   <span class="st">:number</span> w <span class="st">:number</span> h))
+  (<span class="sf">Rect</span>   <span class="st">:number</span> w <span class="st">:number</span> h)
+  (<span class="sf">Point</span>))
 
 (<span class="sk">func</span> <span class="sf">area</span>
   <span class="st">:args</span> (<span class="st">:any</span> <span class="sf">s</span>)
@@ -69,7 +70,8 @@ description: "S-expression syntax compiling to clean, readable JavaScript. No ru
   <span class="st">:body</span>
   (<span class="sk">match</span> s
      ((<span class="sf">Circle</span> r) (* <span class="sf">Math:PI</span> r r))
-     ((<span class="sf">Rect</span> w h) (* w h)))))</code></pre>
+     ((<span class="sf">Rect</span> w h) (* w h))
+     ((<span class="sf">Point</span>) 0)))</code></pre>
     </a>
 
     <a href="/reference/" class="door">
@@ -92,10 +94,11 @@ description: "S-expression syntax compiling to clean, readable JavaScript. No ru
       </p>
       <p class="door-desc">Write lykn, see the compiled JavaScript, run it. All in your browser, nothing to install.</p>
       <pre><code><span class="sc">;; Threading macros for pipelines</span>
-(<span class="sk">-></span> data
+(<span class="sk">-></span> <span class="ss">"{\"name\":\"lichen\"}"</span>
   (<span class="sf">JSON:parse</span>)
-  (<span class="sf">transform</span>)
-  (<span class="sf">JSON:stringify</span> <span class="sk">null</span> <span class="sn">2</span>)
+  (<span class="sf">get</span> <span class="st">:name</span>)
+  (<span class="sf">:to-upper-case</span>)
+  (<span class="sf">JSON:stringify</span>)
   (<span class="sf">console:log</span>))</code></pre>
     </a>
 

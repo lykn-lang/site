@@ -1,7 +1,7 @@
 ---
 layout: default.liquid
 title: "Language Tour"
-description: "Walk through lykn in 10 interactive examples. Every one compiles to clean JavaScript."
+description: "Walk through ten static lykn examples with illustrative JavaScript."
 ---
 
 <div class="center" style="--center-max: 64rem;">
@@ -10,7 +10,7 @@ description: "Walk through lykn in 10 interactive examples. Every one compiles t
     <div class="stack" style="--space: var(--space-2xs);">
       <p class="caption is-region-label">Language Tour</p>
       <h1>Learn lykn in 10 Examples</h1>
-      <p class="subtitle">Each example shows the lykn source and its compiled JavaScript output.<br>No runtime, no magic — just parentheses in, clean JS out.</p>
+      <p class="subtitle">Ten static examples pair lykn source with illustrative JavaScript.<br>No runtime, no magic — just parentheses in, clean JS out.</p>
     </div>
 
 
@@ -28,7 +28,7 @@ description: "Walk through lykn in 10 interactive examples. Every one compiles t
 (<span class="sf">console:log</span> greeting)</code></pre>
         </div>
         <div>
-          <p class="code-label">javascript</p>
+          <p class="code-label">JavaScript illustration</p>
           <pre><code><span class="sk">const</span> greeting = <span class="ss">"Hello, World!"</span>;
 <span class="sf">console</span>.<span class="sf">log</span>(greeting);</code></pre>
         </div>
@@ -42,7 +42,7 @@ description: "Walk through lykn in 10 interactive examples. Every one compiles t
         <h2>2 · Functions</h2>
         <h3>Named Functions with Contracts</h3>
       </div>
-      <p><code>func</code> defines named functions with keyword-labeled clauses. Type annotations compile to runtime checks in development, stripped in production.</p>
+      <p><code>func</code> defines named functions with keyword-labeled clauses. Type annotations compile to runtime checks. Compile with <code>--strip-assertions</code> to remove type checks and contracts.</p>
       <div class="code-pair">
         <div>
           <p class="code-label">lykn</p>
@@ -55,7 +55,7 @@ description: "Walk through lykn in 10 interactive examples. Every one compiles t
 (<span class="sf">console:log</span> (<span class="sf">greet</span> <span class="ss">"world"</span>))</code></pre>
         </div>
         <div>
-          <p class="code-label">javascript</p>
+          <p class="code-label">JavaScript illustration</p>
           <pre><code><span class="sk">function</span> <span class="sf">greet</span>(name) {
   <span class="sk">if</span> (<span class="sk">typeof</span> name !== <span class="ss">"string"</span>)
     <span class="sk">throw new</span> <span class="sf">TypeError</span>(<span class="sc">/* ... */</span>);
@@ -88,7 +88,7 @@ description: "Walk through lykn in 10 interactive examples. Every one compiles t
 <span class="sc">;; → [2, 4, 6, 8, 10]</span></code></pre>
         </div>
         <div>
-          <p class="code-label">javascript</p>
+          <p class="code-label">JavaScript illustration</p>
           <pre><code><span class="sk">const</span> numbers = [<span class="sn">1</span>, <span class="sn">2</span>, <span class="sn">3</span>, <span class="sn">4</span>, <span class="sn">5</span>];
 
 <span class="sk">const</span> doubled =
@@ -108,7 +108,7 @@ description: "Walk through lykn in 10 interactive examples. Every one compiles t
         <h2>4 · Closures</h2>
         <h3>Functions Remember Their Context</h3>
       </div>
-      <p>Because <code>bind</code> is immutable, closures are safe. The captured value never changes behind the function's back.</p>
+      <p><code>bind</code> keeps the name binding stable. Objects and arrays referenced by a binding can still be mutated. Use <code>cell</code> when you want explicit mutable state.</p>
       <div class="code-pair">
         <div>
           <p class="code-label">lykn</p>
@@ -124,7 +124,7 @@ description: "Walk through lykn in 10 interactive examples. Every one compiles t
 <span class="sc">;; → "Hello, World!"</span></code></pre>
         </div>
         <div>
-          <p class="code-label">javascript</p>
+          <p class="code-label">JavaScript illustration</p>
           <pre><code><span class="sk">function</span> <span class="sf">makeGreeter</span>(prefix) {
   <span class="sk">return</span> (name) =>
     <span class="ss">`${</span>prefix<span class="ss">}, ${</span>name<span class="ss">}!`</span>;
@@ -157,7 +157,7 @@ description: "Walk through lykn in 10 interactive examples. Every one compiles t
 <span class="sc">;; → { tag: "Circle", radius: 5 }</span></code></pre>
         </div>
         <div>
-          <p class="code-label">javascript</p>
+          <p class="code-label">JavaScript illustration</p>
           <pre><code><span class="sk">function</span> <span class="sf">Circle</span>(radius) {
   <span class="sc">/* type check in dev */</span>
   <span class="sk">return</span> { tag: <span class="ss">"Circle"</span>, radius };
@@ -177,13 +177,18 @@ description: "Walk through lykn in 10 interactive examples. Every one compiles t
     <section class="tour-step stack" style="--space: var(--space-s); --section-accent: var(--neutral-400);">
       <div class="stack" style="--space: var(--space-3xs);">
         <h2>6 · Pattern Matching</h2>
-        <h3>Exhaustive match</h3>
+        <h3>Tagged Data Matching</h3>
       </div>
-      <p>The compiler ensures every variant is handled. Add a variant to <code>Shape</code> and forget to update the <code>match</code>? Compile error — not a runtime surprise.</p>
+      <p>This function matches the three declared variants. In a function body, an unhandled input reaches a generated runtime throw, <code>match: no matching pattern</code>. Some top-level matches receive compile-time exhaustiveness checks.</p>
       <div class="code-pair">
         <div>
           <p class="code-label">lykn</p>
-          <pre><code>(<span class="sk">func</span> <span class="sf">area</span>
+          <pre><code>(<span class="sk">type</span> <span class="sf">Shape</span>
+  (<span class="sf">Circle</span> <span class="st">:number</span> radius)
+  (<span class="sf">Rect</span> <span class="st">:number</span> w <span class="st">:number</span> h)
+  (<span class="sf">Point</span>))
+
+(<span class="sk">func</span> <span class="sf">area</span>
   <span class="st">:args</span> (<span class="st">:any</span> <span class="sf">s</span>)
   <span class="st">:returns</span> <span class="st">:number</span>
   <span class="st">:body</span>
@@ -193,7 +198,7 @@ description: "Walk through lykn in 10 interactive examples. Every one compiles t
     ((<span class="sf">Point</span>)     <span class="sn">0</span>)))</code></pre>
         </div>
         <div>
-          <p class="code-label">javascript</p>
+          <p class="code-label">illustrative JavaScript (checks omitted)</p>
           <pre><code><span class="sk">function</span> <span class="sf">area</span>(s) {
   <span class="sk">if</span> (s.tag === <span class="ss">"Circle"</span>) {
     <span class="sk">const</span> r = s.radius;
@@ -202,7 +207,10 @@ description: "Walk through lykn in 10 interactive examples. Every one compiles t
   <span class="sk">if</span> (s.tag === <span class="ss">"Rect"</span>) {
     <span class="sk">return</span> s.w * s.h;
   }
-  <span class="sk">return</span> <span class="sn">0</span>;
+  <span class="sk">if</span> (s.tag === <span class="ss">"Point"</span>) {
+    <span class="sk">return</span> <span class="sn">0</span>;
+  }
+  <span class="sk">throw new</span> <span class="sf">Error</span>(<span class="ss">"match: no matching pattern"</span>);
 }</code></pre>
         </div>
       </div>
@@ -228,7 +236,7 @@ description: "Walk through lykn in 10 interactive examples. Every one compiles t
 <span class="sc">;; → 1</span></code></pre>
         </div>
         <div>
-          <p class="code-label">javascript</p>
+          <p class="code-label">JavaScript illustration</p>
           <pre><code><span class="sk">const</span> count = { value: <span class="sn">0</span> };
 
 count.value =
@@ -257,10 +265,10 @@ count.value =
                    (= (% n <span class="sn">2</span>) <span class="sn">0</span>)))
     (<span class="sf">:map</span> (<span class="sk">fn</span> (<span class="st">:number</span> n)
                  (* n <span class="sn">10</span>)))
-    (<span class="sf">:reduce</span> + <span class="sn">0</span>)))</code></pre>
+    (<span class="sf">:reduce</span> (<span class="sk">fn</span> (<span class="st">:number</span> sum <span class="st">:number</span> n) (+ sum n)) <span class="sn">0</span>)))</code></pre>
         </div>
         <div>
-          <p class="code-label">javascript</p>
+          <p class="code-label">JavaScript illustration</p>
           <pre><code><span class="sk">const</span> result =
   [<span class="sn">1</span>, <span class="sn">2</span>, <span class="sn">3</span>, <span class="sn">4</span>, <span class="sn">5</span>, <span class="sn">6</span>, <span class="sn">7</span>, <span class="sn">8</span>, <span class="sn">9</span>, <span class="sn">10</span>]
     .<span class="sf">filter</span>((n) => n % <span class="sn">2</span> === <span class="sn">0</span>)
@@ -291,7 +299,7 @@ count.value =
     <span class="st">:body</span> (<span class="sf">add</span> (<span class="sf">multiply</span> x y) x)))</code></pre>
         </div>
         <div>
-          <p class="code-label">javascript</p>
+          <p class="code-label">JavaScript illustration</p>
           <pre><code><span class="sk">import</span> { add, multiply } <span class="sk">from</span> <span class="ss">"./math.js"</span>;
 <span class="sk">export</span> <span class="sk">function</span> <span class="sf">calculate</span>(x, y) {
   <span class="sk">return</span> <span class="sf">add</span>(<span class="sf">multiply</span>(x, y), x);
@@ -330,7 +338,7 @@ count.value =
     (<span class="sf">console:log</span> <span class="ss">"not found"</span>)))</code></pre>
         </div>
         <div>
-          <p class="code-label">javascript</p>
+          <p class="code-label">JavaScript illustration</p>
           <pre><code><span class="sk">function</span> <span class="sf">Some</span>(value) {
   <span class="sk">return</span> { tag: <span class="ss">"Some"</span>, value };
 }
@@ -354,9 +362,9 @@ count.value =
     <!-- ─── CTA ─── -->
     <section class="stack cta-block" style="--space: var(--space-s);">
       <h2>Ready to Build?</h2>
-      <p class="subtitle">Install lykn and start writing. The <a href="https://github.com/lykn-lang/lykn">full book</a> covers everything from here through macros, the browser, servers, and the compiler internals.</p>
+      <p class="subtitle">Install the 0.6.x toolchain in <a href="/tuck-in/">Quick Start</a> and start writing. The <a href="https://github.com/lykn-lang/lykn">full book</a> covers macros, browser, servers, and compiler internals.</p>
       <div class="install-cmd">
-        <span class="prompt">$</span> cargo install lykn-cli
+        <a href="/tuck-in/">Install the 0.6.x toolchain in Quick Start</a>
       </div>
     </section>
 

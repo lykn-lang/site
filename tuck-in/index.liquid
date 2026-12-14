@@ -77,24 +77,25 @@ description: "Everything you need to start writing lykn — from installing the 
 
         <article class="stack ref-entry" style="--space: var(--space-2xs);">
           <div class="ref-entry-head">
-            <h3>From crates.io</h3>
-            <p class="subtitle">The standard install path</p>
+            <h3>From crates.io · release 0.5.2</h3>
+            <p class="subtitle">Published registry releases</p>
           </div>
-          <pre><code><span class="sf">cargo</span> install lykn-cli</code></pre>
-          <p>This installs the <code>lykn</code> binary. Verify it works:</p>
+          <pre><code><span class="sf">cargo</span> install lykn-cli --version 0.5.2</code></pre>
+          <p>These instructions target 0.6.x. Use the matching source branch below for these examples. Verify your selected binary with:</p>
           <pre><code><span class="sf">lykn</span> --version
 <span class="sf">lykn</span> --help</code></pre>
         </article>
 
         <article class="stack ref-entry" style="--space: var(--space-2xs);">
           <div class="ref-entry-head">
-            <h3>From source</h3>
-            <p class="subtitle">For contributors or bleeding-edge</p>
+            <h3>From source · Lykn 0.6.x</h3>
+            <p class="subtitle">Install the version used by these examples</p>
           </div>
-          <pre><code><span class="sf">git</span> clone https://github.com/lykn-lang/lykn.git
+          <pre><code><span class="sf">git</span> clone --branch release/0.6.x https://github.com/lykn-lang/lykn.git
 <span class="sk">cd</span> lykn
 <span class="sf">make</span> build
-<span class="sc"># Binary lands in ./bin/lykn</span></code></pre>
+<span class="sf">export</span> PATH="$PWD/bin:$PATH"
+<span class="sf">lykn</span> --version</code></pre>
         </article>
 
       </div>
@@ -113,14 +114,14 @@ description: "Everything you need to start writing lykn — from installing the 
           </div>
           <pre><code><span class="sf">lykn</span> new my-app
 <span class="sk">cd</span> my-app</code></pre>
-          <p>This creates:</p>
+          <p>The scaffold initializes Git without creating a commit. The tree shows the files used in this walkthrough. Use <code>lykn build</code> for local build output in <code>target/lykn/build/my-app/</code>, and <code>lykn dist</code> to stage publish output in <code>target/lykn/dist/my-app/</code>. These examples target Lykn 0.6.x.</p>
           <pre><code><span class="sc">my-app/</span>
 ├── project.json              <span class="sc"># workspace root</span>
 ├── packages/my-app/
 │   ├── deno.json             <span class="sc"># package config</span>
 │   └── mod.lykn              <span class="sc"># entry point</span>
 └── test/
-    └── mod.test.js           <span class="sc"># test stub</span></code></pre>
+    └── mod_test.lykn           <span class="sc"># Lykn DSL tests</span></code></pre>
         </article>
 
         <article class="stack ref-entry" style="--space: var(--space-2xs);">
@@ -158,8 +159,11 @@ description: "Everything you need to start writing lykn — from installing the 
             <h3><code>lykn fmt</code></h3>
             <p class="subtitle">Format lykn source files</p>
           </div>
-          <pre><code><span class="sc"># Check formatting (dry run)</span>
+          <pre><code><span class="sc"># Preview formatted source</span>
 <span class="sf">lykn</span> fmt packages/my-app/mod.lykn
+
+<span class="sc"># Check formatting in CI</span>
+<span class="sf">lykn</span> fmt --check packages/my-app/mod.lykn
 
 <span class="sc"># Format in place</span>
 <span class="sf">lykn</span> fmt -w packages/my-app/mod.lykn</code></pre>
@@ -168,7 +172,7 @@ description: "Everything you need to start writing lykn — from installing the 
         <article class="stack ref-entry" style="--space: var(--space-2xs);">
           <div class="ref-entry-head">
             <h3><code>lykn check</code></h3>
-            <p class="subtitle">Validate syntax without compiling</p>
+            <p class="subtitle">Analyze source without producing output</p>
           </div>
           <pre><code><span class="sf">lykn</span> check packages/my-app/mod.lykn</code></pre>
         </article>
@@ -176,7 +180,7 @@ description: "Everything you need to start writing lykn — from installing the 
         <article class="stack ref-entry" style="--space: var(--space-2xs);">
           <div class="ref-entry-head">
             <h3><code>lykn lint</code></h3>
-            <p class="subtitle">Lint compiled JavaScript via Deno</p>
+            <p class="subtitle">Lint Lykn source anti-patterns</p>
           </div>
           <pre><code><span class="sf">lykn</span> lint packages/</code></pre>
         </article>
@@ -199,8 +203,8 @@ description: "Everything you need to start writing lykn — from installing the 
 <span class="sf">lykn</span> test
 
 <span class="sc"># Run specific test files</span>
-<span class="sf">lykn</span> test test/mod.test.js</code></pre>
-          <p>Tests are written in JavaScript and import the compiled output. The scaffold includes <code>test/mod.test.js</code> to get you started.</p>
+<span class="sf">lykn</span> test test/mod_test.lykn</code></pre>
+          <p>Tests use Lykn's test DSL in <code>test/mod_test.lykn</code>. The CLI compiles and runs them with Deno. Read the generated file to see its test forms.</p>
         </article>
 
         <article class="stack ref-entry" style="--space: var(--space-2xs);">
@@ -208,10 +212,13 @@ description: "Everything you need to start writing lykn — from installing the 
             <h3>The full check</h3>
             <p class="subtitle">Everything at once</p>
           </div>
-          <pre><code><span class="sc"># Format → check → compile → test</span>
-<span class="sf">lykn</span> fmt -w packages/**/*.lykn
+          <pre><code><span class="sc"># Format, check, lint, build, then test</span>
+<span class="sf">lykn</span> fmt -w packages/my-app/mod.lykn
+<span class="sf">lykn</span> fmt --check packages/my-app/mod.lykn
 <span class="sf">lykn</span> check packages/my-app/mod.lykn
-<span class="sf">lykn</span> compile packages/my-app/mod.lykn -o dist/mod.js
+<span class="sf">lykn</span> lint packages/
+<span class="sf">lykn</span> build
+<span class="sf">lykn</span> dist
 <span class="sf">lykn</span> test</code></pre>
         </article>
 
@@ -238,14 +245,27 @@ description: "Everything you need to start writing lykn — from installing the 
             <h3><code>lykn compile</code></h3>
             <p class="subtitle">Compile to a <code>.js</code> file you can inspect</p>
           </div>
-          <pre><code><span class="sc"># Compile to stdout</span>
+          <pre><code><span class="sc"># Compile the starter to stdout</span>
 <span class="sf">lykn</span> compile packages/my-app/mod.lykn
 
-<span class="sc"># Compile to a file</span>
-<span class="sf">lykn</span> compile packages/my-app/mod.lykn -o dist/mod.js
+<span class="sc"># Create target/lykn before writing the typed specimen</span>
+<span class="sf">mkdir</span> -p target/lykn
 
-<span class="sc"># Production build (strip runtime type checks)</span>
-<span class="sf">lykn</span> compile packages/my-app/mod.lykn --strip-assertions -o dist/mod.js</code></pre>
+<span class="sc"># Write a typed example so the assertion flag has an effect</span>
+<span class="sf">cat</span> &gt; target/lykn/typed.lykn &lt;&lt;'LYKN'
+(<span class="sk">func</span> <span class="sf">double</span>
+  <span class="st">:args</span> (<span class="st">:number</span> x)
+  <span class="st">:returns</span> <span class="st">:number</span>
+  <span class="st">:pre</span> (&gt; x <span class="sn">0</span>)
+  <span class="st">:post</span> (&gt; ~ x)
+  <span class="st">:body</span> (* x <span class="sn">2</span>))
+LYKN
+
+<span class="sc"># Compile to the prepared output directory</span>
+<span class="sf">lykn</span> compile target/lykn/typed.lykn -o target/lykn/typed.js
+
+<span class="sc"># Remove type checks and contracts for a production specimen</span>
+<span class="sf">lykn</span> compile target/lykn/typed.lykn --strip-assertions -o target/lykn/typed.js</code></pre>
         </article>
 
       </div>
@@ -257,7 +277,7 @@ description: "Everything you need to start writing lykn — from installing the 
       <h2>Next Steps</h2>
       <p class="subtitle">You've got a running project. Here's where to go from here.</p>
       <div class="stack" style="--space: var(--space-xs);">
-        <p><a href="/tour/">The Tour</a> — walk through the language in 10 interactive examples</p>
+        <p><a href="/tour/">The Tour</a> — walk through ten static language examples</p>
         <p><a href="/reference/">Reference</a> — every form, every syntax, every compilation rule</p>
         <p><a href="/playground/">Playground</a> — write lykn in your browser, see the compiled JS, run it</p>
         <p><a href="https://cnbbooks.github.io/lykn">The Book</a> — the full story, from bindings through macros and compiler internals</p>

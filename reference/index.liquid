@@ -32,7 +32,17 @@ description: "Every lykn form — syntax, compiled output, and what it does. The
             <h3><code>bind</code> <span class="subtitle">with type</span></h3>
             <p class="subtitle">Typed binding with runtime check</p>
           </div>
-          <pre><code>(<span class="sk">bind</span> <span class="st">:number</span> x (parse input))</code></pre>
+          <pre><code>(<span class="sk">bind</span> <span class="st">:number</span> x (<span class="sf">Number</span> <span class="ss">"42"</span>))
+(<span class="sf">console:log</span> x) <span class="sc">;; → 42</span></code></pre>
+        </article>
+
+        <article class="stack ref-entry" style="--space: var(--space-2xs);">
+          <div class="ref-entry-head">
+            <h3><code>let</code></h3>
+            <p class="subtitle">Sequential body-local immutable bindings</p>
+          </div>
+          <p><code>bind</code> names values in the surrounding scope. <code>let</code> groups related values inside one body. Initializers run in order and its names do not escape. Both protect the binding, while objects and arrays can still be mutated. Use <code>cell</code> for explicit mutation.</p>
+          <pre><code>(<span class="sk">let</span> (amount <span class="sn">4</span> doubled (* amount <span class="sn">2</span>)) (+ amount doubled)) <span class="sc">;; → 12</span></code></pre>
         </article>
 
         <article class="stack ref-entry" style="--space: var(--space-2xs);">
@@ -87,19 +97,30 @@ description: "Every lykn form — syntax, compiled output, and what it does. The
             <p class="subtitle">Dispatch by type</p>
           </div>
           <pre><code>(<span class="sk">func</span> <span class="sf">describe</span>
-  (<span class="st">:args</span> (<span class="st">:string</span> <span class="sf">x</span>) <span class="st">:body</span> <span class="sc">...</span>)
-  (<span class="st">:args</span> (<span class="st">:number</span> <span class="sf">x</span>) <span class="st">:body</span> <span class="sc">...</span>))</code></pre>
+  (<span class="st">:args</span> (<span class="st">:string</span> <span class="sf">x</span>)
+   <span class="st">:returns</span> <span class="st">:string</span>
+   <span class="st">:body</span> (<span class="sk">template</span> <span class="ss">"string: "</span> x))
+  (<span class="st">:args</span> (<span class="st">:number</span> <span class="sf">x</span>)
+   <span class="st">:returns</span> <span class="st">:string</span>
+   <span class="st">:body</span> (<span class="sk">template</span> <span class="ss">"number: "</span> x)))
+
+(<span class="sf">console:log</span> (<span class="sf">describe</span> <span class="ss">"lichen"</span>))
+(<span class="sf">console:log</span> (<span class="sf">describe</span> <span class="sn">7</span>))</code></pre>
         </article>
 
         <article class="stack ref-entry" style="--space: var(--space-2xs);">
           <div class="ref-entry-head">
             <h3><code>:pre</code> · <code>:post</code></h3>
-            <p class="subtitle">Design by contract</p>
+            <p class="subtitle">Positive input and result checks, removed only with <code>--strip-assertions</code>. <code>~</code> names the returned value inside <code>:post</code>.</p>
           </div>
-          <pre><code>(<span class="sk">func</span> <span class="sf">withdraw</span>
+          <pre><code>(<span class="sk">func</span> <span class="sf">positive-double</span>
   <span class="st">:args</span> (<span class="st">:number</span> <span class="sf">amount</span>)
+  <span class="st">:returns</span> <span class="st">:number</span>
   <span class="st">:pre</span> (> amount <span class="sn">0</span>)
-  <span class="st">:body</span> <span class="sc">...</span>)</code></pre>
+  <span class="st">:post</span> (> ~ amount)
+  <span class="st">:body</span> (* amount <span class="sn">2</span>))
+
+(<span class="sf">console:log</span> (<span class="sf">positive-double</span> <span class="sn">3</span>)) <span class="sc">;; → 6</span></code></pre>
         </article>
 
       </div>
@@ -218,12 +239,14 @@ description: "Every lykn form — syntax, compiled output, and what it does. The
         <article class="stack ref-entry" style="--space: var(--space-2xs);">
           <div class="ref-entry-head">
             <h3><code>some-></code> · <code>some->></code></h3>
-            <p class="subtitle">Nil-safe threading</p>
+            <p class="subtitle">Nil-safe field access and method call</p>
           </div>
-          <pre><code>(<span class="sk">some-></span> user
-  (<span class="sf">:address</span>)
-  (<span class="sf">:city</span>)
-  (<span class="sf">:to-upper-case</span>))</code></pre>
+          <pre><code>(<span class="sk">bind</span> user (<span class="sk">obj</span> <span class="st">:address</span> (<span class="sk">obj</span> <span class="st">:city</span> <span class="ss">"Tulsa"</span>)))
+(<span class="sk">bind</span> city (<span class="sk">some-></span> user
+  (<span class="sf">get</span> <span class="st">:address</span>)
+  (<span class="sf">get</span> <span class="st">:city</span>)
+  (<span class="sf">:to-upper-case</span>)))
+(<span class="sf">console:log</span> city) <span class="sc">;; → TULSA</span></code></pre>
         </article>
 
         <article class="stack ref-entry" style="--space: var(--space-2xs);">
@@ -259,10 +282,19 @@ description: "Every lykn form — syntax, compiled output, and what it does. The
             <h3><code>async</code> · <code>await</code></h3>
             <p class="subtitle">Async functions</p>
           </div>
-          <pre><code>(<span class="sk">async</span> (<span class="sk">func</span> <span class="sf">fetch-data</span>
-  <span class="st">:body</span>
-  (<span class="sk">bind</span> res (<span class="sk">await</span> (<span class="sf">fetch</span> url)))
-  (<span class="sk">await</span> (res:<span class="sf">json</span>))))</code></pre>
+          <pre><code>(<span class="sk">async</span>
+  (<span class="sk">func</span> <span class="sf">fetch-data</span>
+    <span class="st">:args</span> (<span class="st">:string</span> <span class="sf">url</span>)
+    <span class="st">:returns</span> <span class="st">:any</span>
+    <span class="st">:body</span>
+    (<span class="sk">bind</span> res (<span class="sk">await</span> (<span class="sf">fetch</span> url)))
+    (<span class="sk">if</span> (<span class="sk">not</span> res:<span class="sf">ok</span>)
+      (<span class="sk">throw</span> (<span class="sk">new</span> <span class="sf">Error</span> (<span class="sk">template</span> <span class="ss">"HTTP "</span> res:<span class="sf">status</span>))))
+    (<span class="sk">await</span> (res:<span class="sf">json</span>))))
+
+(<span class="sf">console:log</span>
+  (<span class="sk">await</span> (<span class="sf">fetch-data</span> <span class="ss">"data:application/json,%7B%22ok%22%3Atrue%7D"</span>)))
+<span class="sc">;; → { ok: true }</span></code></pre>
         </article>
 
         <article class="stack ref-entry" style="--space: var(--space-2xs);">
