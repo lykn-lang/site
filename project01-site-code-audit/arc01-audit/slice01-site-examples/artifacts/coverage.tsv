@@ -1,0 +1,126 @@
+Source	Line	Block	Language	Static verification	Additional evidence
+index.liquid	21	html 1	lykn	Lykn compile and emitted JS parse pass	Ran with native CLI and Deno
+index.liquid	31	html 2	js	JS parse passes	—
+index.liquid	61	html 3	lykn	Lykn reader rejects extra closing parenthesis	—
+index.liquid	81	html 4	lykn	Lykn compile and emitted JS parse pass	Ran with native CLI and Deno
+index.liquid	94	html 5	lykn	Lykn compile and emitted JS parse pass	—
+tour/index.liquid	27	html 1	lykn	Lykn compile and emitted JS parse pass	Ran with native CLI and Deno
+tour/index.liquid	32	html 2	js	JS parse passes	—
+tour/index.liquid	49	html 3	lykn	Lykn compile and emitted JS parse pass	Ran with native CLI and Deno
+tour/index.liquid	59	html 4	js	JS parse passes	—
+tour/index.liquid	81	html 5	lykn	Lykn compile and emitted JS parse pass	Ran with native CLI and Deno
+tour/index.liquid	92	html 6	js	JS parse passes	—
+tour/index.liquid	115	html 7	lykn	Lykn compile and emitted JS parse pass	Ran with native CLI and Deno
+tour/index.liquid	128	html 8	js	JS parse passes	—
+tour/index.liquid	151	html 9	lykn	Lykn compile and emitted JS parse pass	Ran with native CLI and Deno
+tour/index.liquid	161	html 10	js	JS parse passes	—
+tour/index.liquid	186	html 11	lykn	Lykn compile and emitted JS parse pass	Isolated case fails; with Shape declaration all three cases run
+tour/index.liquid	197	html 12	js	JS parse passes	—
+tour/index.liquid	222	html 13	lykn	Lykn compile and emitted JS parse pass	Ran with native CLI and Deno
+tour/index.liquid	232	html 14	js	JS parse passes	—
+tour/index.liquid	254	html 15	lykn	Lykn compile and emitted JS parse pass	Runtime rejects unbound PLUS
+tour/index.liquid	264	html 16	js	JS parse passes	—
+tour/index.liquid	286	html 17	lykn	Lykn compile and emitted JS parse pass	—
+tour/index.liquid	295	html 18	js	JS parse passes	—
+tour/index.liquid	314	html 19	lykn	Lykn compile and emitted JS parse pass	Ran with native CLI and Deno
+tour/index.liquid	334	html 20	js	JS parse passes	—
+reference/index.liquid	27	html 1	lykn	Lykn compile and emitted JS parse pass	—
+reference/index.liquid	35	html 2	lykn	Lykn compile and emitted JS parse pass	—
+reference/index.liquid	43	html 3	lykn	Lykn compile and emitted JS parse pass	—
+reference/index.liquid	51	html 4	lykn	Lykn compile and emitted JS parse pass	—
+reference/index.liquid	70	html 5	lykn	Lykn compile and emitted JS parse pass	—
+reference/index.liquid	81	html 6	lykn	Lykn compile and emitted JS parse pass	—
+reference/index.liquid	89	html 7	lykn	Lykn compile passes; emitted JS rejects body ellipses	—
+reference/index.liquid	99	html 8	lykn	Lykn compile passes; emitted JS rejects body ellipsis	—
+reference/index.liquid	119	html 9	lykn	Lykn compile and emitted JS parse pass	—
+reference/index.liquid	129	html 10	lykn	Lykn compile and emitted JS parse pass	—
+reference/index.liquid	139	html 11	lykn	Lykn compile and emitted JS parse pass	—
+reference/index.liquid	149	html 12	lykn	Lykn compile and emitted JS parse pass	—
+reference/index.liquid	167	html 13	lykn	Lykn compile and emitted JS parse pass	—
+reference/index.liquid	175	html 14	lykn	Lykn compile and emitted JS parse pass	—
+reference/index.liquid	185	html 15	lykn	Lykn compile and emitted JS parse pass	—
+reference/index.liquid	194	html 16	lykn	Lykn compile and emitted JS parse pass	—
+reference/index.liquid	214	html 17	lykn	Lykn compile and emitted JS parse pass	—
+reference/index.liquid	223	html 18	lykn	Lykn compile and emitted JS parse pass	Runtime rejects .address() on object property
+reference/index.liquid	234	html 19	lykn	Lykn compile and emitted JS parse pass	—
+reference/index.liquid	244	html 20	lykn	Lykn compile and emitted JS parse pass	—
+reference/index.liquid	262	html 21	lykn	Lykn compile and emitted JS parse pass	Calling fetch-data fails on unbound url
+reference/index.liquid	273	html 22	lykn	Lykn compile and emitted JS parse pass	—
+tuck-in/index.liquid	27	html 1	sh	Shell parse passes	—
+tuck-in/index.liquid	39	html 2	sh	Shell parse passes	—
+tuck-in/index.liquid	54	html 3	sh	Shell parse passes	—
+tuck-in/index.liquid	62	html 4	sh	Shell parse passes	—
+tuck-in/index.liquid	83	html 5	sh	Shell parse passes	—
+tuck-in/index.liquid	85	html 6	sh	Shell parse passes	—
+tuck-in/index.liquid	94	html 7	sh	Shell parse passes	—
+tuck-in/index.liquid	114	html 8	sh	Shell parse passes	—
+tuck-in/index.liquid	117	html 9	display	Display-only	—
+tuck-in/index.liquid	134	html 10	lykn	Lykn compile and emitted JS parse pass	Ran with native CLI and Deno
+tuck-in/index.liquid	141	html 11	js	JS parse passes	—
+tuck-in/index.liquid	161	html 12	sh	Shell parse passes	—
+tuck-in/index.liquid	173	html 13	sh	Shell parse passes	—
+tuck-in/index.liquid	181	html 14	sh	Shell parse passes	—
+tuck-in/index.liquid	198	html 15	sh	Shell parse passes	—
+tuck-in/index.liquid	211	html 16	sh	Shell parse passes	—
+tuck-in/index.liquid	232	html 17	sh	Shell parse passes	—
+tuck-in/index.liquid	241	html 18	sh	Shell parse passes	—
+playground/index.liquid	41	html 1	display	Display-only	—
+playground/index.liquid	45	html 2	display	Display-only	—
+marketing/togs/index.liquid	48	html 1	lykn	Lykn compile and emitted JS parse pass	—
+posts/the-rust-rewrite-lykn-0.3.0.md	24	markdown 1	display	Display-only	—
+posts/the-rust-rewrite-lykn-0.3.0.md	34	markdown 2	lykn	Lykn compile and emitted JS parse pass	—
+posts/the-rust-rewrite-lykn-0.3.0.md	41	markdown 3	js	JS parse passes	—
+posts/the-rust-rewrite-lykn-0.3.0.md	59	markdown 4	lykn	Lykn compile and emitted JS parse pass	—
+posts/the-rust-rewrite-lykn-0.3.0.md	74	markdown 5	lykn	Lykn compile and emitted JS parse pass	—
+posts/the-rust-rewrite-lykn-0.3.0.md	85	markdown 6	lykn	Lykn compile and emitted JS parse pass	—
+posts/the-rust-rewrite-lykn-0.3.0.md	97	markdown 7	lykn	Lykn compile and emitted JS parse pass	—
+posts/the-rust-rewrite-lykn-0.3.0.md	107	markdown 8	lykn	Lykn compile and emitted JS parse pass	—
+posts/the-rust-rewrite-lykn-0.3.0.md	132	markdown 9	lykn	Lykn compile and emitted JS parse pass	Ran with native CLI and Deno
+posts/the-rust-rewrite-lykn-0.3.0.md	139	markdown 10	js	JS parse passes	—
+posts/the-rust-rewrite-lykn-0.3.0.md	151	markdown 11	lykn	Lykn compile and emitted JS parse pass	—
+posts/the-rust-rewrite-lykn-0.3.0.md	163	markdown 12	sh	Shell parse passes	—
+posts/the-road-to-lykn-0.5.0.md	108	markdown 1	lykn	Lykn compile and emitted JS parse pass	—
+posts/the-road-to-lykn-0.5.0.md	168	markdown 2	sh	Shell parse passes	—
+posts/the-road-to-lykn-0.5.0.md	232	markdown 3	lykn	Lykn compile and emitted JS parse pass	—
+posts/the-guide-conversion-that-became-a-language-audit.md	37	markdown 1	lykn	Lykn compile and emitted JS parse pass	—
+posts/the-guide-conversion-that-became-a-language-audit.md	51	markdown 2	lykn	Lykn compile and emitted JS parse pass	—
+posts/pure-rust-lykn-0.4.0.md	26	markdown 1	lykn	Lykn compile and emitted JS parse pass	—
+posts/pure-rust-lykn-0.4.0.md	36	markdown 2	lykn	Lykn compile and emitted JS parse pass	—
+posts/pure-rust-lykn-0.4.0.md	48	markdown 3	lykn	Lykn compile and emitted JS parse pass	Runtime rejects unbound PLUS
+posts/pure-rust-lykn-0.4.0.md	55	markdown 4	js	JS parse passes	—
+posts/pure-rust-lykn-0.4.0.md	66	markdown 5	lykn	Lykn compile and emitted JS parse pass	Ran with native CLI and Deno
+posts/dom-mutation-lykn-0.4.1.md	18	markdown 1	lykn	Lykn compile and emitted JS parse pass	—
+posts/dom-mutation-lykn-0.4.1.md	29	markdown 2	lykn	Lykn compile and emitted JS parse pass	—
+posts/dom-mutation-lykn-0.4.1.md	35	markdown 3	js	JS parse passes	—
+posts/dom-mutation-lykn-0.4.1.md	71	markdown 4	lykn	Lykn compile and emitted JS parse pass	—
+posts/dom-mutation-lykn-0.4.1.md	82	markdown 5	js	JS parse passes	—
+posts/hello-world-lykn-0.1.0.md	22	markdown 1	display	Display-only	—
+posts/hello-world-lykn-0.1.0.md	36	markdown 2	lykn	Lykn compile and emitted JS parse pass	Ran with native CLI and Deno
+posts/hello-world-lykn-0.1.0.md	41	markdown 3	js	JS parse passes	—
+posts/hello-world-lykn-0.1.0.md	52	markdown 4	lykn	Lykn compile and emitted JS parse pass	Ran with native CLI and Deno
+posts/hello-world-lykn-0.1.0.md	61	markdown 5	js	JS parse passes	—
+posts/hello-world-lykn-0.1.0.md	75	markdown 6	lykn	Lykn compile and emitted JS parse pass	—
+posts/hello-world-lykn-0.1.0.md	84	markdown 7	lykn	Lykn compile and emitted JS parse pass	—
+posts/hello-world-lykn-0.1.0.md	93	markdown 8	js	JS parse passes	—
+posts/hello-world-lykn-0.1.0.md	109	markdown 9	html	HTML parser passes	—
+posts/hello-world-lykn-0.1.0.md	121	markdown 10	js	JS parse passes	—
+posts/the-origin-of-lykn.md	17	markdown 1	html	HTML parser passes	—
+posts/the-origin-of-lykn.md	154	markdown 2	lykn	Historical PoC syntax rejected by current reader	—
+posts/the-origin-of-lykn.md	163	markdown 3	js	JS parse passes	—
+posts/0.6.0-development-update.md	15	markdown 1	lykn	Lykn compile and emitted JS parse pass	Correctly emits one parseint-radix lint warning
+posts/0.6.0-development-update.md	28	markdown 2	lykn	Lykn compile and emitted JS parse pass	—
+posts/0.6.0-development-update.md	46	markdown 3	sh	Shell parse passes	—
+posts/0.6.0-development-update.md	56	markdown 4	lykn	Lykn compile and emitted JS parse pass	—
+posts/macros-land-lykn-0.2.0.md	26	markdown 1	lykn	Lykn compile and emitted JS parse pass	—
+posts/macros-land-lykn-0.2.0.md	33	markdown 2	lykn	Lykn compile and emitted JS parse pass	—
+posts/macros-land-lykn-0.2.0.md	41	markdown 3	lykn	Lykn compile and emitted JS parse pass	—
+posts/macros-land-lykn-0.2.0.md	50	markdown 4	js	JS parse passes	—
+posts/macros-land-lykn-0.2.0.md	63	markdown 5	lykn	Lykn compile and emitted JS parse pass	—
+posts/macros-land-lykn-0.2.0.md	83	markdown 6	lykn	Lykn compile and emitted JS parse pass	—
+posts/macros-land-lykn-0.2.0.md	94	markdown 7	lykn	Compile and JS parse pass with displayed utils.lykn alongside	—
+posts/building-the-safety-net-part-ii.md	37	markdown 1	js	Illustrative JS body ellipsis rejected	—
+playground/index.liquid	28	textarea 1	lykn	Lykn compile and emitted JS parse pass	Ran in deployed-equivalent browser
+playground/index.liquid	57	preset 1	lykn	Lykn compile and emitted JS parse pass	Ran in deployed-equivalent browser
+playground/index.liquid	59	preset 2	lykn	Lykn compile and emitted JS parse pass	Ran in deployed-equivalent browser
+playground/index.liquid	75	preset 3	lykn	Lykn compile and emitted JS parse pass	Ran in deployed-equivalent browser
+playground/index.liquid	82	preset 4	lykn	Lykn compile and emitted JS parse pass	Ran in deployed-equivalent browser
