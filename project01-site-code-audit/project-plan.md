@@ -1,7 +1,7 @@
 # Project 01 — Audit and repair examples on the Lykn site
 
 - project: `project01-site-code-audit`
-- status: active (Arc 03 closed)
+- status: active (Arc 04 closed)
 - depends-on: pinned Lykn 0.6.x source and real native toolchain
 - blocks: acceptance of repaired evergreen site teaching
 - related: later Playground work; historical release posts; Lykn guidance follow-ups
@@ -28,10 +28,11 @@ Project completion requires the audit’s accepted findings and dispositions, ac
 | [Arc 01 — Inventory and verify site code](arc01-audit/arc-plan.md) | Reproducible site-code audit in planning | Existing audit verified/published; retain its original records |
 | [Arc 02 — Repair evergreen examples](arc02-evergreen-examples/arc-plan.md) | Executable and accurate Home, Tour, Reference and Quick Start in four source pages | Closed at local source commit `e07ac5e`; see Arc 02 closure |
 | [Arc 03 — Playground on pinned Lykn 0.6.x](arc03-playground/arc-plan.md) | Compile and run scoped let, named exports and top-level await using the pinned browser compiler | Closed at local source commit `224ba25` |
+| [Arc 04 — Reference idioms and footer skill link](arc04-reference-idioms/arc-plan.md) | Repair the skill destination and teach executable Reference module and interop examples | Closed at local source commit `e942b5d` |
 
 ## Workflow and authority
 
-The Operator selected Autonomous Mode with Sol 6.1/high coordination and separate Luna 6/high implementation and review. Arc 03 owns the Playground and exact compiler pin. Root owns the integrated result and Git operations. The current endpoint is Arc 03 closeout.
+The Operator selected Autonomous Mode with Sol 6.1/high coordination and separate Luna 6/high implementation and review. Root owns the integrated result and Git operations. Arc 04 closed after independent review and local acceptance.
 
 Audit push is authorized and completed. Source push, merge, publication and deployment are separate actions and remain outside the current arc. Local source/planning commits occur under the task’s explicit file ownership; independent implementation acceptance and project Operator acceptance remain distinct gates.
 

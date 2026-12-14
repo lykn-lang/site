@@ -16,3 +16,7 @@ The two original audit rows and their evidence are preserved below. New rows ext
 | P01-05 | Delivered teaching and onboarding compose without contradictions | Project-scale inspection and real task demonstration over delivered routes; independent record plus Operator gate | correctness-grade | Expanded definition of done | open | | Child closure pointers alone do not prove composition |
 | P01-06 | Every audit finding and new bubble-up has a visible disposition and re-entry condition where deferred | Compare audit finding set to arc/project close records; verify retained historical context | correctness-grade | Audit-to-repair traceability | open | | Includes narrow-scope follow-ups held outside Arc 02 |
 | P01-07 | Project close preserves acceptance boundaries and CDC retrospective | Project close, independent verification and retrospective; explicit Operator acceptance | correctness-grade | Autonomous Mode | open | | Project remains open until its own gate is met |
+
+Arc 04 resolved SITE-01 and the Reference portion of LYKN-08. The
+[Arc 04 closure](arc04-reference-idioms/closing-report.md) records the
+local source commit, reproduced checks and preservation of release posts.
