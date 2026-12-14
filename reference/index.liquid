@@ -261,11 +261,27 @@ description: "Every lykn form — syntax, compiled output, and what it does. The
 
         <article class="stack ref-entry" style="--space: var(--space-2xs);">
           <div class="ref-entry-head">
-            <h3><code>import</code> · <code>export</code></h3>
-            <p class="subtitle">ES Modules</p>
+            <h3><code>import</code> · <code>exports</code></h3>
+            <p class="subtitle">Named ES module imports and grouped exports</p>
           </div>
-          <pre><code>(<span class="sk">import</span> <span class="ss">"./lib.js"</span> (add))
-(<span class="sk">export</span> (<span class="sk">bind</span> x <span class="sn">42</span>))</code></pre>
+          <p>Keep both files in one directory. The import names the compiled <code>math.js</code> module.</p>
+          <p class="caption">math.lykn</p>
+          <pre><code>(<span class="sk">exports</span> <span class="sf">add</span> <span class="sf">offset</span>)
+
+(<span class="sk">bind</span> <span class="sf">offset</span> <span class="sn">40</span>)
+
+(<span class="sk">func</span> <span class="sf">add</span>
+  <span class="st">:args</span> (<span class="st">:number</span> <span class="sf">a</span> <span class="st">:number</span> <span class="sf">b</span>)
+  <span class="st">:returns</span> <span class="st">:number</span>
+  <span class="st">:body</span> (+ a b))</code></pre>
+          <p class="caption">main.lykn</p>
+          <pre><code>(<span class="sk">import</span> <span class="ss">"./math.js"</span> (<span class="sf">add</span> <span class="sf">offset</span>))
+
+(<span class="sf">console:log</span> (<span class="sf">add</span> <span class="sf">offset</span> <span class="sn">2</span>)) <span class="sc">;; → 42</span></code></pre>
+          <p class="caption">Compile both files, then run the generated entry point</p>
+          <pre><code>lykn compile math.lykn -o math.js
+lykn compile main.lykn -o main.js
+deno run main.js</code></pre>
         </article>
 
       </div>
@@ -300,11 +316,14 @@ description: "Every lykn form — syntax, compiled output, and what it does. The
         <article class="stack ref-entry" style="--space: var(--space-2xs);">
           <div class="ref-entry-head">
             <h3><code>js:</code> <span class="subtitle">namespace</span></h3>
-            <p class="subtitle">Escape to raw JS operations</p>
+            <p class="subtitle">Use <code>js:eq</code> for JS nullish comparison</p>
           </div>
-          <pre><code>(<span class="sf">js:typeof</span> x)
-(<span class="sf">js:eq</span> x null)
-(<span class="sf">js:eval</span> <span class="ss">"1 + 2"</span>)</code></pre>
+          <pre><code>(<span class="sk">bind</span> <span class="sf">labels</span> (<span class="sk">obj</span> <span class="st">:empty</span> <span class="st">null</span> <span class="st">:active</span> <span class="ss">"lichen"</span>))
+
+(<span class="sf">console:log</span> (<span class="sf">js:eq</span> (<span class="sf">get</span> labels <span class="st">:missing</span>) <span class="st">null</span>)) <span class="sc">;; → true</span>
+(<span class="sf">console:log</span> (<span class="sf">js:eq</span> (<span class="sf">get</span> labels <span class="st">:empty</span>) <span class="st">null</span>))   <span class="sc">;; → true</span>
+(<span class="sf">console:log</span> (<span class="sf">js:eq</span> (<span class="sf">get</span> labels <span class="st">:active</span>) <span class="st">null</span>))  <span class="sc">;; → false</span></code></pre>
+          <p><code>js:eq</code> compiles to JavaScript loose equality. Comparing with <code>null</code> deliberately matches both <code>null</code> and <code>undefined</code>. Here, <code>:missing</code> is absent, <code>:empty</code> stores <code>null</code>, and <code>:active</code> has a value.</p>
         </article>
 
       </div>
