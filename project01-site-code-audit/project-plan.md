@@ -1,7 +1,7 @@
 # Project 01 — Audit and repair examples on the Lykn site
 
 - project: `project01-site-code-audit`
-- status: active (Arc 02 closed, Playground next)
+- status: active (Arc 03 closed)
 - depends-on: pinned Lykn 0.6.x source and real native toolchain
 - blocks: acceptance of repaired evergreen site teaching
 - related: later Playground work; historical release posts; Lykn guidance follow-ups
@@ -27,11 +27,11 @@ Project completion requires the audit’s accepted findings and dispositions, ac
 | --- | --- | --- |
 | [Arc 01 — Inventory and verify site code](arc01-audit/arc-plan.md) | Reproducible site-code audit in planning | Existing audit verified/published; retain its original records |
 | [Arc 02 — Repair evergreen examples](arc02-evergreen-examples/arc-plan.md) | Executable and accurate Home, Tour, Reference and Quick Start in four source pages | Closed at local source commit `e07ac5e`; see Arc 02 closure |
-| Arc 03 — Playground (not yet detailed) | Following topic requested by Operator; concrete capability, scope and checks to be established after Arc 02 | Depends on evergreen close; do not infer browser/compiler changes from this placeholder |
+| [Arc 03 — Playground on pinned Lykn 0.6.x](arc03-playground/arc-plan.md) | Compile and run scoped let, named exports and top-level await using the pinned browser compiler | Closed at local source commit `224ba25` |
 
 ## Workflow and authority
 
-Operator-selected Autonomous Mode with Sol 6.1/high coordination and Luna 6/high implementation and separate independent review. Root retains integrated-result and Git mutation ownership. Arc 02 records exact worktrees, path allowlist, contributor responsibilities and verification convention. Autonomous execution endpoint currently recorded for Arc 02; the following Playground topic needs its own approved concrete plan and assignment before source edits. No inference of project-wide execution authority.
+The Operator selected Autonomous Mode with Sol 6.1/high coordination and separate Luna 6/high implementation and review. Arc 03 owns the Playground and exact compiler pin. Root owns the integrated result and Git operations. The current endpoint is Arc 03 closeout.
 
 Audit push is authorized and completed. Source push, merge, publication and deployment are separate actions and remain outside the current arc. Local source/planning commits occur under the task’s explicit file ownership; independent implementation acceptance and project Operator acceptance remain distinct gates.
 

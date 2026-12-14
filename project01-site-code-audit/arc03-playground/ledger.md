@@ -1,0 +1,9 @@
+# Arc 03 ledger
+
+| ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A03-01 | Browser-module slice independently accepted | Actual slice ledger, closure and separate Luna review on final source revision | serious | Autonomous Mode | Verified | [Arc close](closing-report.md) and [composition](cdc-verification.md) | Implementation attestation alone cannot close |
+| A03-02 | Built Playground composes compiler pin, controls and ESM runner | Root opens real rendered page in in-app browser and completes S03-02 through S03-08 on integrated bytes | correctness-grade | Operator Playground request | Verified | [Arc close](closing-report.md) and [composition](cdc-verification.md) | Record URL, source revision, compiler digest and observations |
+| A03-03 | Exact artifact pin and rebuild recipe agree with delivered bytes | Rebuild exact revision through real native browser recipe, compare generated bundle digest and shipped provenance | correctness-grade | Reproducibility requirement | Verified | [Arc close](closing-report.md) and [composition](cdc-verification.md) | Version label alone is insufficient |
+| A03-04 | Scope and follow-up disposition preserved | Final diff and row walk against source allowlist, project P01-04/P01-05/P01-06 and deferred audit findings | correctness-grade | Project traceability | Verified | [Arc close](closing-report.md) and [composition](cdc-verification.md) | Remote imports, historical posts and unrelated guide fixes stay outside |
+| A03-05 | Arc closure and CDC retrospective preserve acceptance boundaries | Root closure, independent composition record and retrospective | correctness-grade | Autonomous Mode | Verified | [Arc close](closing-report.md) and [composition](cdc-verification.md) | Local acceptance only, project Operator gate remains open |
