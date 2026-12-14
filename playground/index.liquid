@@ -19,6 +19,9 @@ description: "Write lykn, see the compiled JavaScript, run it — all in your br
       <button class="btn-chip" type="button" data-example="types">Types + Match</button>
       <button class="btn-chip" type="button" data-example="cells">Cells</button>
       <button class="btn-chip" type="button" data-example="threading">Threading</button>
+      <button class="btn-chip" type="button" data-example="scoped-let">Scoped Let</button>
+      <button class="btn-chip" type="button" data-example="named-exports">Named Exports</button>
+      <button class="btn-chip" type="button" data-example="top-level-await">Top-Level Await</button>
     </div>
 
     <div class="with-sidebar" style="--space: var(--space-xs);">
@@ -44,6 +47,7 @@ description: "Write lykn, see the compiled JavaScript, run it — all in your br
             <p class="code-label">console output</p>
             <pre id="console-output" class="lykn-console"><code>// Run output appears here</code></pre>
           </div>
+          <p class="caption">Lykn 0.6.x · 7fb021a3 · Run self-contained modules here.</p>
         </div>
       </div>
     </div>
@@ -51,82 +55,4 @@ description: "Write lykn, see the compiled JavaScript, run it — all in your br
   </div>
 </div>
 
-<script>
-(() => {
-  const EXAMPLES = {
-    hello: `(bind greeting "Hello, World!")
-(console:log greeting)`,
-    types: `(type Shape
-  (Circle :number radius)
-  (Rect :number w :number h)
-  (Point))
-
-(func area
-  :args (:Shape s)
-  :returns :number
-  :body
-  (match s
-    ((Circle r) (* Math:PI r r))
-    ((Rect w h) (* w h))
-    ((Point) 0)))
-
-(console:log (area (Circle 5)))
-(console:log (area (Rect 3 4)))`,
-    cells: `(bind counter (cell 0))
-
-(swap! counter (fn (:number n) (+ n 1)))
-(swap! counter (fn (:number n) (+ n 1)))
-(swap! counter (fn (:number n) (+ n 1)))
-
-(console:log "Count:" (express counter))`,
-    threading: `(bind result
-  (->> #a(1 2 3 4 5 6 7 8 9 10)
-    (:filter (fn (:number n) (= (% n 2) 0)))
-    (:map (fn (:number n) (* n 10)))
-    (:reduce (fn (:number a :number b) (+ a b)) 0)))
-
-(console:log "Sum of evens×10:" result)`
-  };
-
-  const input = document.getElementById('lykn-input');
-  const jsOut = document.getElementById('js-output').querySelector('code');
-  const consoleOut = document.getElementById('console-output').querySelector('code');
-
-  function compileOnly() {
-    try {
-      if (typeof lykn === 'undefined' || !lykn.compile) {
-        jsOut.textContent = '// lykn-browser.js not loaded';
-        return null;
-      }
-      const js = lykn.compile(input.value);
-      jsOut.textContent = js;
-      return js;
-    } catch (e) {
-      jsOut.textContent = '// Compile error: ' + e.message;
-      return null;
-    }
-  }
-
-  function compileAndRun() {
-    const js = compileOnly();
-    if (js === null) return;
-    const lines = [];
-    const fakeConsole = { log: (...args) => lines.push(args.join(' ')) };
-    try {
-      new Function('console', js)(fakeConsole);
-      consoleOut.textContent = lines.join('\n') || '// (no output)';
-    } catch (e) {
-      consoleOut.textContent = '// Runtime error: ' + e.message;
-    }
-  }
-
-  document.querySelectorAll('[data-example]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      input.value = EXAMPLES[btn.dataset.example] || '';
-    });
-  });
-
-  document.querySelector('[data-action="compile-only"]').addEventListener('click', compileOnly);
-  document.querySelector('[data-action="compile-and-run"]').addEventListener('click', compileAndRun);
-})();
-</script>
+<script type="module" src="/js/playground.js"></script>

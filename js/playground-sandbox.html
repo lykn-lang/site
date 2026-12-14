@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+</head>
+<body>
+<script>
+(() => {
+  let port = null;
+  let worker = null;
+  let workerUrl = null;
+
+  function cleanup() {
+    worker?.terminate();
+    worker = null;
+    if (workerUrl !== null) URL.revokeObjectURL(workerUrl);
+    workerUrl = null;
+  }
+
+  function report(message) {
+    if (port !== null) port.postMessage(message);
+  }
+
+  window.addEventListener("message", (event) => {
+    if (event.source !== parent || event.data?.type !== "compile" ||
+      typeof event.data.compilerText !== "string" || typeof event.data.source !== "string") return;
+    if (port !== null || event.ports.length !== 1) return;
+    port = event.ports[0];
+    port.start();
+    try {
+      const workerSource = `
+        let sentLines = 0;
+        const maxLines = 100;
+        const maxLineLength = 2000;
+        const describe = (value) => {
+          let text;
+          try {
+            if (typeof value === "string") text = value;
+            else if (value === null || ["number", "boolean", "undefined", "bigint"].includes(typeof value)) text = String(value);
+            else if (value instanceof Error) text = value.name + ": " + value.message;
+            else text = Object.prototype.toString.call(value);
+          } catch { text = "[unavailable]"; }
+          return text.length > maxLineLength ? text.slice(0, maxLineLength) + "…" : text;
+        };
+        for (const level of ["log", "info", "warn", "error"]) {
+          globalThis.console[level] = (...values) => {
+            if (sentLines++ >= maxLines) return;
+            const rendered = values.map(describe).join(" ");
+            const line = level === "log" ? rendered : level + ": " + rendered;
+            postMessage({ type: "log", line: line.length > maxLineLength ? line.slice(0, maxLineLength) + "…" : line });
+          };
+        }
+        onmessage = async (messageEvent) => {
+          const { compilerText, source, shouldRun } = messageEvent.data;
+          try {
+            const compilerUrl = URL.createObjectURL(new Blob([compilerText], { type: "text/javascript" }));
+            try { importScripts(compilerUrl); }
+            finally { URL.revokeObjectURL(compilerUrl); }
+            const compiled = globalThis.lykn.compile(source);
+            postMessage({ type: "compiled", code: compiled });
+            if (!shouldRun) {
+              postMessage({ type: "done" });
+              return;
+            }
+            const moduleUrl = URL.createObjectURL(new Blob([compiled], { type: "text/javascript" }));
+            try {
+              let namespace;
+              try { namespace = await import(moduleUrl); }
+              catch (error) {
+                postMessage({ type: "error", message: error?.stack ?? error?.message ?? String(error) });
+                return;
+              }
+              const entries = Object.keys(namespace).slice(0, 100).map((key) => {
+                const value = namespace[key];
+                const primitive = value === null || ["string", "number", "boolean", "undefined", "bigint"].includes(typeof value);
+                return "export " + key + (primitive ? " = " + describe(value) : " (" + typeof value + ")");
+              });
+              if (entries.length > 0) postMessage({ type: "namespace", entries });
+              postMessage({ type: "done" });
+            } finally {
+              URL.revokeObjectURL(moduleUrl);
+            }
+          } catch (error) {
+            postMessage({ type: "compile-error", message: error?.stack ?? error?.message ?? String(error) });
+          }
+        };
+      `;
+      workerUrl = URL.createObjectURL(new Blob([workerSource], { type: "text/javascript" }));
+      worker = new Worker(workerUrl);
+      worker.onmessage = (workerEvent) => {
+        const message = workerEvent.data;
+        report(message);
+        if (message?.type === "compile-error" || message?.type === "error" || message?.type === "done") cleanup();
+      };
+      worker.onerror = (error) => {
+        report({ type: "error", message: error.message || "Worker execution failed" });
+        cleanup();
+      };
+      worker.postMessage(event.data);
+    } catch (error) {
+      report({ type: "error", message: error?.message ?? String(error) });
+      cleanup();
+    }
+  }, { once: true });
+})();
+</script>
+</body>
+</html>
